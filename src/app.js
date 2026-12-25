@@ -1,4 +1,4 @@
-/* global FIELDS, formToCustomer, validateCustomer, escapeHtml -- defined in lib.js, loaded before this script */
+/* global FIELDS, formToCustomer, validateCustomer, formatLevel, escapeHtml -- defined in lib.js, loaded before this script */
 
 const API = `${window.CRM_API_BASE}/api/customers`;
 
@@ -35,7 +35,7 @@ function render() {
       <td>${escapeHtml(c.phone)}</td>
       <td>${escapeHtml(c.company)}</td>
       <td>${escapeHtml(c.notes)}</td>
-      <td>${escapeHtml(c.level || "—")}</td>
+      <td>${escapeHtml(formatLevel(c.level))}</td>
       <td class="actions">
         <button data-edit="${c.id}">编辑</button>
         <button data-delete="${c.id}" class="danger">删除</button>

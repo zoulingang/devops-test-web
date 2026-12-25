@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { FIELDS, LEVELS, formToCustomer, validateCustomer, escapeHtml } = require("../src/lib.js");
+const { FIELDS, LEVELS, formToCustomer, validateCustomer, formatLevel, escapeHtml } = require("../src/lib.js");
 
 test("FIELDS includes level and LEVELS holds the shared enum", () => {
   assert.ok(FIELDS.includes("level"));
@@ -28,6 +28,13 @@ test("validateCustomer requires a name", () => {
 test("validateCustomer checks email format", () => {
   assert.ok(validateCustomer({ name: "Bob", email: "not-an-email" }));
   assert.strictEqual(validateCustomer({ name: "Bob", email: "bob@example.com" }), null);
+});
+
+test("formatLevel shows a dash for empty values", () => {
+  assert.strictEqual(formatLevel("银卡"), "银卡");
+  assert.strictEqual(formatLevel(null), "—");
+  assert.strictEqual(formatLevel(""), "—");
+  assert.strictEqual(formatLevel(undefined), "—");
 });
 
 test("validateCustomer rejects an unknown level", () => {

@@ -15,6 +15,11 @@ function formToCustomer(values) {
   return customer;
 }
 
+function formatLevel(level) {
+  // 空值统一展示为「—」，与列表「客户等级」列约定一致。
+  return level ? String(level) : "—";
+}
+
 function validateCustomer(customer) {
   if (!customer.name) return "姓名不能为空";
   if (customer.email && !/^[^\s@]+@[^\s@]+$/.test(customer.email)) return "邮箱格式不正确";
@@ -29,5 +34,5 @@ function escapeHtml(text) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { FIELDS, LEVELS, formToCustomer, validateCustomer, escapeHtml };
+  module.exports = { FIELDS, LEVELS, formToCustomer, validateCustomer, formatLevel, escapeHtml };
 }
