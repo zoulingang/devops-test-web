@@ -1,12 +1,23 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { formToCustomer, validateCustomer, escapeHtml } = require("../src/lib.js");
+const { FIELDS, LEVELS, formToCustomer, validateCustomer, escapeHtml } = require("../src/lib.js");
+
+test("FIELDS includes level and LEVELS holds the shared enum", () => {
+  assert.ok(FIELDS.includes("level"));
+  assert.deepStrictEqual(LEVELS, ["普通", "银卡", "金卡", "钻石"]);
+});
 
 test("formToCustomer trims values and turns blanks into null", () => {
   assert.deepStrictEqual(
     formToCustomer({ name: "  Alice ", email: "", phone: "123", company: " ", notes: undefined }),
-    { name: "Alice", email: null, phone: "123", company: null, notes: null },
+    { name: "Alice", email: null, phone: "123", company: null, notes: null, level: "普通" },
   );
+});
+
+test("formToCustomer keeps the chosen level and defaults empty level to 普通", () => {
+  assert.strictEqual(formToCustomer({ name: "Alice", level: "银卡" }).level, "银卡");
+  assert.strictEqual(formToCustomer({ name: "Alice", level: "" }).level, "普通");
+  assert.strictEqual(formToCustomer({ name: "Alice" }).level, "普通");
 });
 
 test("validateCustomer requires a name", () => {
@@ -17,6 +28,11 @@ test("validateCustomer requires a name", () => {
 test("validateCustomer checks email format", () => {
   assert.ok(validateCustomer({ name: "Bob", email: "not-an-email" }));
   assert.strictEqual(validateCustomer({ name: "Bob", email: "bob@example.com" }), null);
+});
+
+test("validateCustomer rejects an unknown level", () => {
+  assert.strictEqual(validateCustomer({ name: "Bob", level: "未知" }), "客户等级不正确");
+  assert.strictEqual(validateCustomer({ name: "Bob", level: "钻石" }), null);
 });
 
 test("escapeHtml escapes markup", () => {

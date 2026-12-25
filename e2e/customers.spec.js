@@ -22,6 +22,9 @@ async function createCustomer(request, data) {
   return res.json();
 }
 
+// 表单里的客户等级下拉框（与筛选下拉框区分）
+const formLevel = '#customer-form select[name="level"]';
+
 test("新增客户", async ({ page }) => {
   const name = uniqueName();
   const row = page.locator("#customer-rows tr", { hasText: name });
@@ -29,24 +32,29 @@ test("新增客户", async ({ page }) => {
 
   await page.getByPlaceholder("姓名 *").fill(name);
   await page.getByPlaceholder("公司").fill("Acme");
+  await page.selectOption(formLevel, "银卡");
   await page.getByRole("button", { name: "新增客户" }).click();
 
   await expect(page.locator("#message")).toHaveText("已新增");
   await expect(row).toContainText("Acme");
+  await expect(row).toContainText("银卡");
 });
 
 test("编辑客户", async ({ page, request }) => {
   const name = uniqueName();
-  await createCustomer(request, { name, company: "Acme" });
+  await createCustomer(request, { name, company: "Acme", level: "金卡" });
   const row = page.locator("#customer-rows tr", { hasText: name });
   await page.goto("/");
 
   await row.getByRole("button", { name: "编辑" }).click();
+  await expect(page.locator(formLevel)).toHaveValue("金卡");
+  await page.selectOption(formLevel, "钻石");
   await page.getByPlaceholder("公司").fill("Globex");
   await page.getByRole("button", { name: "保存修改" }).click();
 
   await expect(page.locator("#message")).toHaveText("已保存");
   await expect(row).toContainText("Globex");
+  await expect(row).toContainText("钻石");
 });
 
 test("删除客户", async ({ page, request }) => {
@@ -62,4 +70,25 @@ test("删除客户", async ({ page, request }) => {
 
   await expect(page.locator("#message")).toHaveText("已删除");
   await expect(row).toHaveCount(0);
+});
+
+test("按客户等级筛选", async ({ page, request }) => {
+  const nameA = `${uniqueName()} A`;
+  const nameB = `${uniqueName()} B`;
+  await createCustomer(request, { name: nameA, level: "银卡" });
+  await createCustomer(request, { name: nameB, level: "金卡" });
+  const rowA = page.locator("#customer-rows tr", { hasText: nameA });
+  const rowB = page.locator("#customer-rows tr", { hasText: nameB });
+  await page.goto("/");
+
+  await expect(rowA).toHaveCount(1);
+  await expect(rowB).toHaveCount(1);
+
+  await page.selectOption("#level-filter", "银卡");
+  await expect(rowA).toHaveCount(1);
+  await expect(rowB).toHaveCount(0);
+
+  await page.selectOption("#level-filter", "");
+  await expect(rowA).toHaveCount(1);
+  await expect(rowB).toHaveCount(1);
 });

@@ -1,5 +1,8 @@
 // Pure helpers, shared by the browser app and the Node tests.
-const FIELDS = ["name", "email", "phone", "company", "notes"];
+const FIELDS = ["name", "email", "phone", "company", "notes", "level"];
+
+// 客户等级枚举，与后端共享契约一致：中文标签，默认「普通」。
+const LEVELS = ["普通", "银卡", "金卡", "钻石"];
 
 function formToCustomer(values) {
   const customer = {};
@@ -7,12 +10,15 @@ function formToCustomer(values) {
     const value = (values[field] ?? "").trim();
     customer[field] = value === "" ? null : value;
   }
+  // 客户等级可选，缺省时默认「普通」。
+  if (!customer.level) customer.level = "普通";
   return customer;
 }
 
 function validateCustomer(customer) {
   if (!customer.name) return "姓名不能为空";
   if (customer.email && !/^[^\s@]+@[^\s@]+$/.test(customer.email)) return "邮箱格式不正确";
+  if (customer.level && !LEVELS.includes(customer.level)) return "客户等级不正确";
   return null;
 }
 
@@ -23,5 +29,5 @@ function escapeHtml(text) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { FIELDS, formToCustomer, validateCustomer, escapeHtml };
+  module.exports = { FIELDS, LEVELS, formToCustomer, validateCustomer, escapeHtml };
 }

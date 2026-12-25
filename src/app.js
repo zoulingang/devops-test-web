@@ -7,8 +7,10 @@ const tbody = document.getElementById("customer-rows");
 const message = document.getElementById("message");
 const submitBtn = document.getElementById("submit-btn");
 const cancelBtn = document.getElementById("cancel-btn");
+const levelFilter = document.getElementById("level-filter");
 
 let customers = [];
+let currentLevel = "";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -23,7 +25,7 @@ async function request(url, options = {}) {
 
 function render() {
   if (customers.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty">暂无客户</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty">暂无客户</td></tr>`;
     return;
   }
   tbody.innerHTML = customers.map((c) => `
@@ -33,6 +35,7 @@ function render() {
       <td>${escapeHtml(c.phone)}</td>
       <td>${escapeHtml(c.company)}</td>
       <td>${escapeHtml(c.notes)}</td>
+      <td>${escapeHtml(c.level || "—")}</td>
       <td class="actions">
         <button data-edit="${c.id}">编辑</button>
         <button data-delete="${c.id}" class="danger">删除</button>
@@ -42,7 +45,8 @@ function render() {
 
 async function load() {
   try {
-    customers = await request(API);
+    const url = currentLevel ? `${API}?level=${encodeURIComponent(currentLevel)}` : API;
+    customers = await request(url);
     render();
   } catch (err) {
     showMessage(`无法连接后端 ${window.CRM_API_BASE}：${err.message}`, true);
@@ -80,12 +84,19 @@ form.addEventListener("submit", async (event) => {
 
 cancelBtn.addEventListener("click", resetForm);
 
+levelFilter.addEventListener("change", () => {
+  currentLevel = levelFilter.value;
+  load();
+});
+
 tbody.addEventListener("click", async (event) => {
   const editId = event.target.dataset.edit;
   const deleteId = event.target.dataset.delete;
   if (editId) {
     const c = customers.find((x) => String(x.id) === editId);
-    for (const field of FIELDS) form.elements[field].value = c[field] ?? "";
+    for (const field of FIELDS) {
+      form.elements[field].value = field === "level" ? (c[field] || "普通") : (c[field] ?? "");
+    }
     form.elements.id.value = c.id;
     submitBtn.textContent = "保存修改";
     cancelBtn.hidden = false;

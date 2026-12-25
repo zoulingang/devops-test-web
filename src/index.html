@@ -15,6 +15,12 @@
     <input name="email" type="email" placeholder="邮箱">
     <input name="phone" placeholder="电话">
     <input name="company" placeholder="公司">
+    <select name="level">
+      <option value="普通">普通</option>
+      <option value="银卡">银卡</option>
+      <option value="金卡">金卡</option>
+      <option value="钻石">钻石</option>
+    </select>
     <textarea name="notes" placeholder="备注"></textarea>
     <div class="buttons">
       <button type="submit" id="submit-btn">新增客户</button>
@@ -24,9 +30,20 @@
 
   <p id="message"></p>
 
+  <div class="filter">
+    <label for="level-filter">客户等级</label>
+    <select id="level-filter">
+      <option value="">全部</option>
+      <option value="普通">普通</option>
+      <option value="银卡">银卡</option>
+      <option value="金卡">金卡</option>
+      <option value="钻石">钻石</option>
+    </select>
+  </div>
+
   <table>
     <thead>
-      <tr><th>姓名</th><th>邮箱</th><th>电话</th><th>公司</th><th>备注</th><th></th></tr>
+      <tr><th>姓名</th><th>邮箱</th><th>电话</th><th>公司</th><th>备注</th><th>客户等级</th><th></th></tr>
     </thead>
     <tbody id="customer-rows"></tbody>
   </table>
