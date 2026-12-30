@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "scan_id": "86dc2ead-8eca-4ca3-8b65-394683d373f1",
+  "repository": {
+    "id": "repo-yf2czhoruogqghjazsuj",
+    "name": "zoulingang/devops-test-web",
+    "url": "https://github.com/zoulingang/devops-test-web.git",
+    "base_branch": "main",
+    "requested_ref": "main"
+  },
+  "commit_sha": "5ecfa80fc9c30853b3fbda58980f6e6855e4e5b2",
+  "skill": {
+    "name": "afr-repository",
+    "version": "0.4.8",
+    "package_checksum": "sha256:29736f8139e85d33ac2c43b2e990247826b30a68fc14ddd35f860c7cb4dc08b3"
+  },
+  "catalog": {
+    "path": "references/agent-ready-v0.1.yaml",
+    "version": "0.2",
+    "file_sha256": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+    "check_count": 77,
+    "criterion_count": 164
+  },
+  "business_configuration": {
+    "source": "inherit",
+    "path": null,
+    "note": "冻结 SHA 上无 .agentnative/config/repository-maturity.yaml，继承包内目录"
+  },
+  "grading_policy": {
+    "aggregation": "per_level_check_count",
+    "pass_threshold": 0.8,
+    "required_checks_must_pass": true,
+    "continuous_levels": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "dimension_aggregation": "statistics_only"
+  },
+  "verification_execution": {
+    "status": "succeeded",
+    "methods_used": [
+      "rule_static",
+      "ai_static",
+      "external"
+    ],
+    "limitations": [
+      "未实际运行仓库 setup/build/test/e2e 命令",
+      "平台运行数据（近90天指标、告警、监控、发布数据）缺只读权限，记 unknown"
+    ],
+    "records": [
+      {
+        "name": "gh repo view",
+        "status": "succeeded",
+        "reason": "读取仓库可见性/默认分支"
+      },
+      {
+        "name": "gh api branches/main/protection",
+        "status": "succeeded",
+        "reason": "main 分支未保护(404)"
+      },
+      {
+        "name": "gh pr list / gh pr view 12",
+        "status": "succeeded",
+        "reason": "PR 作者均为人类，无机器人 Review"
+      },
+      {
+        "name": "gh issue list / tags / releases",
+        "status": "succeeded",
+        "reason": "issues/tags/releases 均为空"
+      }
+    ]
+  },
+  "summary": {
+    "Total": 77,
+    "ApplicableTotal": 68,
+    "Passed": 9,
+    "Failed": 58,
+    "Unknown": 1,
+    "Skipped": 6,
+    "NotApplicable": 3,
+    "Waived": 0
+  },
+  "maturity": {
+    "AssessmentStatus": "assessed",
+    "RuleVersion": "catalog-0.2-draft-revision627",
+    "Level": "L1",
+    "Levels": [
+      {
+        "Level": "L2",
+        "Status": "not_reached",
+        "ApplicableTotal": 24,
+        "Passed": 8,
+        "RequiredTotal": 7,
+        "RequiredPassed": 2,
+        "UnmetCheckIds": [
+          "L2-BASE-CONTEXT-002",
+          "L2-REQ-MANAGED-001",
+          "L2-DESIGN-ARCH-001",
+          "L2-DESIGN-DECISION-001",
+          "L2-DESIGN-API-001"
+        ]
+      },
+      {
+        "Level": "L3",
+        "Status": "not_reached",
+        "ApplicableTotal": 35,
+        "Passed": 1,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0
+      },
+      {
+        "Level": "L4",
+        "Status": "not_reached",
+        "ApplicableTotal": 9,
+        "Passed": 0,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0
+      }
+    ],
+    "SnapshotDigest": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+    "Limitations": [
+      "默认不运行仓库 setup/build/test/e2e；动态验证未执行处记 unknown",
+      "前端仓库无数据库/Go 代码，数据库/Go 专项检查记 not_applicable",
+      "平台证据仅通过 gh CLI 只读查询（分支保护、PR/Issue/tag），其他运行数据缺平台权限记 unknown"
+    ]
+  },
+  "generated_at": "2026-12-30T05:51:36.154800Z"
+}
