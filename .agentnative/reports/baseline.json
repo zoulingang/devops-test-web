@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "scan_id": "545a4900-9981-4292-b908-08126387227e",
+  "repository": {
+    "id": "repo-yf2czhoruogqghjazsuj",
+    "url": "https://github.com/zoulingang/devops-test-web.git",
+    "platform": "github",
+    "commit_sha": "5ecfa80fc9c30853b3fbda58980f6e6855e4e5b2",
+    "requested_ref": "main",
+    "report_branch": "docs/afr/20261230-545a49009981",
+    "report_branch_fallback": "docs/afr/20261230-545a4900-9981-4292-b908-08126387227e"
+  },
+  "skill": {
+    "id": "afr-repository",
+    "version": "0.4.8",
+    "package_checksum": "sha256:29736f8139e85d33ac2c43b2e990247826b30a68fc14ddd35f860c7cb4dc08b3",
+    "required_skill_id": "builtin:skill:afr-repository"
+  },
+  "catalog": {
+    "bundled_path": "references/agent-ready-v0.1.yaml",
+    "file_sha256": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+    "version": "0.2",
+    "check_count": 77,
+    "criterion_count": 164,
+    "source": "draft v0.2 revision627 (catalog agent-ready-v0.1.yaml)"
+  },
+  "business_config": {
+    "path": ".agentnative/config/repository-maturity.yaml",
+    "present": false,
+    "effective_selection": "inherit (full in-package catalog)"
+  },
+  "grading_policy": {
+    "aggregation": "per_level_check_count",
+    "pass_threshold": 0.8,
+    "required_checks_must_pass": true,
+    "continuous_levels": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "source": "draft v0.2 revision627 (catalog agent-ready-v0.1.yaml)"
+  },
+  "applicability_digest": "b8867fdcaa86ace9d0ab55ec5916cb774f5a4609af5a9a8cec1583d3abc49404",
+  "checklist_checksum": "d3bb177a2a6ce8af475dee88806265889f2fad3fb9a0adcf284cb78a3b16999a",
+  "selection_digest": "f42c584f3172a0ce78ec9062812d408e718b81c1fbe2f6538450ac45187849fb",
+  "verification": {
+    "ran": [
+      "catalog sha256 verification",
+      "check-support probe",
+      "github branch protection/ci/issues/prs read-only"
+    ],
+    "not_run": [
+      "repo setup/build/test (default read-only)",
+      "L4 90-day platform runtime data"
+    ]
+  },
+  "summary": {
+    "Total": 77,
+    "ApplicableTotal": 68,
+    "Passed": 11,
+    "Failed": 56,
+    "Unknown": 1,
+    "Skipped": 6,
+    "NotApplicable": 3,
+    "Waived": 0
+  },
+  "maturity": {
+    "AssessmentStatus": "assessed",
+    "RuleVersion": "0.2",
+    "Level": "L1",
+    "Levels": [
+      {
+        "Level": "L2",
+        "Status": "gaps_found",
+        "ApplicableTotal": 24,
+        "Passed": 10,
+        "RequiredTotal": 7,
+        "RequiredPassed": 3,
+        "Eligible": false,
+        "UnmetCheckIds": [
+          "L2-REQ-MANAGED-001",
+          "L2-DESIGN-ARCH-001",
+          "L2-DESIGN-DECISION-001",
+          "L2-DESIGN-OWNER-001",
+          "L2-DESIGN-RULES-001",
+          "L2-DESIGN-API-001",
+          "L2-CODE-ENV-004",
+          "L2-CODE-STATIC-001",
+          "L2-CODE-MERGE-001",
+          "L2-TEST-EFFECT-004",
+          "L2-TEST-EXEC-001",
+          "L2-TEST-EXEC-002",
+          "L2-RELEASE-AUTO-001",
+          "L2-RELEASE-AUTO-002",
+          "L2-RELEASE-AUTO-003",
+          "L2-RELEASE-GRAY-001",
+          "L2-RELEASE-GRAY-002",
+          "L2-RELEASE-GRAY-003",
+          "L2-OPS-OBS-001"
+        ],
+        "RequiredUnmetCheckIds": [
+          "L2-REQ-MANAGED-001",
+          "L2-DESIGN-ARCH-001",
+          "L2-DESIGN-DECISION-001",
+          "L2-DESIGN-API-001"
+        ]
+      },
+      {
+        "Level": "L3",
+        "Status": "gaps_found",
+        "ApplicableTotal": 35,
+        "Passed": 1,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0,
+        "Eligible": false,
+        "UnmetCheckIds": [
+          "L3-BASE-CONTEXT-001",
+          "L3-BASE-CONTEXT-002",
+          "L3-BASE-SKILL-001",
+          "L3-BASE-BOUNDARY-001",
+          "L3-REQ-MANAGED-001",
+          "L3-REQ-MANAGED-002",
+          "L3-REQ-ACCEPTANCE-001",
+          "L3-DESIGN-API-001",
+          "L3-DESIGN-API-002",
+          "L3-DESIGN-API-003",
+          "L3-CODE-ENV-001",
+          "L3-CODE-ENV-002",
+          "L3-CODE-STATIC-001",
+          "L3-CODE-STATIC-002",
+          "L3-CODE-STATIC-003",
+          "L3-CODE-STATIC-004",
+          "L3-CODE-STATIC-005",
+          "L3-CODE-MERGE-001",
+          "L3-CODE-MERGE-002",
+          "L3-CODE-MERGE-003",
+          "L3-TEST-EFFECT-001",
+          "L3-TEST-EFFECT-002",
+          "L3-TEST-EFFECT-003",
+          "L3-TEST-EFFECT-004",
+          "L3-TEST-EFFECT-005",
+          "L3-TEST-EXEC-001",
+          "L3-RELEASE-AUTO-001",
+          "L3-RELEASE-AUTO-002",
+          "L3-RELEASE-ROLLBACK-001",
+          "L3-OPS-OBS-001",
+          "L3-OPS-OBS-002",
+          "L3-OPS-OBS-003",
+          "L3-OPS-OBS-004",
+          "L3-OPS-OBS-005",
+          "L3-OPS-OBS-006",
+          "L3-OPS-INCIDENT-001",
+          "L3-OPS-FEEDBACK-001"
+        ],
+        "RequiredUnmetCheckIds": []
+      },
+      {
+        "Level": "L4",
+        "Status": "gaps_found",
+        "ApplicableTotal": 9,
+        "Passed": 0,
+        "RequiredTotal": 0,
+        "RequiredPassed": 0,
+        "Eligible": false,
+        "UnmetCheckIds": [
+          "L4-CODE-ENV-001",
+          "L4-CODE-ENV-002",
+          "L4-CODE-ENV-003",
+          "L4-CODE-STATIC-001",
+          "L4-CODE-STATIC-002",
+          "L4-CODE-STATIC-003",
+          "L4-CODE-STATIC-004",
+          "L4-TEST-EFFECT-001",
+          "L4-OPS-FEEDBACK-001",
+          "L4-OPS-FEEDBACK-002"
+        ],
+        "RequiredUnmetCheckIds": []
+      }
+    ],
+    "RuleSource": "draft v0.2 revision627 (catalog agent-ready-v0.1.yaml)",
+    "GradingPolicy": "per_level_check_count, pass_threshold 0.8, required_checks_must_pass, continuous L2->L3->L4 (draft v0.2 revision627 §2.3)",
+    "RequiredTotal": 7,
+    "RequiredPassed": 3
+  }
+}
