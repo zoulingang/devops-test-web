@@ -22,7 +22,7 @@
 | L2-CODE-STATIC-002 · 忽略规则覆盖敏感文件、环境和构建产物 · 编码/静态检查 | S；实际:静态核验 | 材料:.gitignore C1✓;C2✓;C3✓ | 通过 |  |
 | L2-CODE-SECURITY-001 · 密钥泄露检测 · 编码/静态检查 | S；实际:AI辅助静态 | C1✓ | 通过 |  |
 | L2-CODE-MERGE-001 · 具备完善的保护分支与合入准入规范及对应的平台检查 · 编码/合入与评审 | D；实际:平台只读查询、静态核验 | C1✗;C2✗;C3✗ | 不通过 |  |
-| L2-TEST-EFFECT-001 · 测试用例 · 测试/测试有效性 | unspecified；实际:静态核验 | 材料:tests/lib.test.js C1✓;C2TODO | 通过 |  |
+| L2-TEST-EFFECT-001 · 测试用例 · 测试/测试有效性 | S；实际:静态核验 | 材料:tests/lib.test.js C1✓;C2TODO | 通过 |  |
 | L2-TEST-EFFECT-002 · CI 门禁 · 测试/测试有效性 | S/D；实际:静态核验 | 材料:AGENTS.md,eslint.config.js C1✓;C2✓;C3TODO | 通过 |  |
 | L2-TEST-EFFECT-003 · UT 测试覆盖率 · 测试/测试有效性 | D；实际:静态核验 | 材料:.github/workflows/ci.yml,package.json C1不适用;C2✓;C3✓ | 通过 |  |
 | L2-TEST-EFFECT-004 · e2e 测试覆盖率 · 测试/测试有效性 | D；实际:未执行 | C1TODO | 跳过(TODO) |  |
